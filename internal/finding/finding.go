@@ -1,3 +1,6 @@
+package finding
+
+
 type Status string
 
 const (
