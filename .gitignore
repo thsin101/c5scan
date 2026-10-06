@@ -3,3 +3,5 @@
 *.tfstate.*
 *.tfplan
 plan.bin
+plan.json
+plan.pretty.json
