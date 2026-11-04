@@ -16,7 +16,7 @@ func TestEvaluate(t *testing.T) {
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}
-	plan, err := tfplan.Load("testdata/plan.json")
+	plan, err := tfplan.Load("testdata/plan_rds.json")
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}

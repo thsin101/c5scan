@@ -1,0 +1,21 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.plain", "mode": "managed", "type": "aws_db_instance", "name": "plain",
+      "change": { "actions": ["create"], "after": { "storage_encrypted": null }, "after_unknown": {}, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_db_instance.secure", "mode": "managed", "type": "aws_db_instance", "name": "secure",
+      "change": { "actions": ["create"], "after": { "storage_encrypted": true }, "after_unknown": {}, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_s3_bucket.logs", "mode": "managed", "type": "aws_s3_bucket", "name": "logs",
+      "change": { "actions": ["create"], "after": { "bucket": "logs" }, "after_unknown": {}, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_db_instance.old", "mode": "managed", "type": "aws_db_instance", "name": "old",
+      "change": { "actions": ["delete"], "before": { "storage_encrypted": false }, "after": null, "after_unknown": {}, "after_sensitive": false }
+    }
+  ]
+}
