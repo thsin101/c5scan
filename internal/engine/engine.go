@@ -134,7 +134,10 @@ func (e *Engine) Evaluate(ctx context.Context, plan *tfplan.Plan) ([]finding.Fin
 		if out[i].Address != out[j].Address {
 			return out[i].Address < out[j].Address
 		}
-		return out[i].RuleID < out[j].RuleID
+		if out[i].RuleID != out[j].RuleID {
+			return out[i].RuleID < out[j].RuleID
+		}
+		return out[i].Message < out[j].Message
 	})
 	return out, nil
 }

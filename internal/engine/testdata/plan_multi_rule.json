@@ -1,0 +1,51 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "aws_ebs_volume.plain", "mode": "managed", "type": "aws_ebs_volume", "name": "plain",
+      "change": { "actions": ["create"], "after": { "encrypted": false }, "after_unknown": { "id": true }, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_ebs_volume.omitted", "mode": "managed", "type": "aws_ebs_volume", "name": "omitted",
+      "change": { "actions": ["create"], "after": { "size": 10 }, "after_unknown": { "encrypted": true, "id": true }, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_elasticache_replication_group.mixed", "mode": "managed", "type": "aws_elasticache_replication_group", "name": "mixed",
+      "change": { "actions": ["create"], "after": { "at_rest_encryption_enabled": "true", "transit_encryption_enabled": false }, "after_unknown": {}, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_instance.app", "mode": "managed", "type": "aws_instance", "name": "app",
+      "change": {
+        "actions": ["create"],
+        "after": { "root_block_device": [{ "encrypted": true }] },
+        "after_unknown": { "root_block_device": [{ "volume_id": true }], "ebs_block_device": true },
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_lb_listener.redirect", "mode": "managed", "type": "aws_lb_listener", "name": "redirect",
+      "change": {
+        "actions": ["create"],
+        "after": { "protocol": "HTTP", "default_action": [{ "type": "redirect", "redirect": [{ "protocol": "HTTPS" }] }] },
+        "after_unknown": { "default_action": [{ "redirect": [{}] }] },
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_lb_listener.old_policy", "mode": "managed", "type": "aws_lb_listener", "name": "old_policy",
+      "change": { "actions": ["create"], "after": { "protocol": "HTTPS", "ssl_policy": "ELBSecurityPolicy-2016-08" }, "after_unknown": {}, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_acm_certificate.wildcard", "mode": "managed", "type": "aws_acm_certificate", "name": "wildcard",
+      "change": { "actions": ["create"], "after": { "domain_name": "*.example.com" }, "after_unknown": {}, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_s3_bucket.logs", "mode": "managed", "type": "aws_s3_bucket", "name": "logs",
+      "change": { "actions": ["create"], "after": { "bucket": "logs" }, "after_unknown": {}, "after_sensitive": {} }
+    },
+    {
+      "address": "aws_ebs_volume.old", "mode": "managed", "type": "aws_ebs_volume", "name": "old",
+      "change": { "actions": ["delete"], "before": { "encrypted": false }, "after": null, "after_unknown": {}, "after_sensitive": false }
+    }
+  ]
+}
