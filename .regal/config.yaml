@@ -1,0 +1,8 @@
+rules:
+  idiomatic:
+    # All rules live flat in policies/aws/, one file per rule.
+    directory-package-mismatch:
+      level: ignore
+    # The entrypoint (data.c5scan.aws) is set in internal/engine.
+    no-defined-entrypoint:
+      level: ignore
