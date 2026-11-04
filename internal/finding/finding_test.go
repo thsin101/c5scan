@@ -14,6 +14,8 @@ func TestStatusFailing(t *testing.T) {
 		{StatusFail, true, true},
 		{StatusUnknown, false, false},
 		{StatusUnknown, true, true},
+		{StatusWarn, false, false},
+		{StatusWarn, true, false},
 		{Status("bogus"), false, true},
 	}
 

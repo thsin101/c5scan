@@ -15,7 +15,8 @@ import (
 
 // Engine holds the compiled policies.
 type Engine struct {
-	query rego.PreparedEvalQuery
+	query   rego.PreparedEvalQuery
+	ruleIDs []string
 }
 
 // New compiles all non-test Rego files in policyFS.
@@ -48,7 +49,50 @@ func New(ctx context.Context, policyFS fs.FS) (*Engine, error) {
 	if err != nil {
 		return nil, fmt.Errorf("compile policies: %w", err)
 	}
-	return &Engine{query: pq}, nil
+
+	ruleIDs, err := loadRuleIDs(ctx, pq)
+	if err != nil {
+		return nil, err
+	}
+	return &Engine{query: pq, ruleIDs: ruleIDs}, nil
+}
+
+// loadRuleIDs lists all rules and fails if one has missing or wrong metadata.
+func loadRuleIDs(ctx context.Context, pq rego.PreparedEvalQuery) ([]string, error) {
+	rs, err := pq.Eval(ctx, rego.EvalInput(map[string]any{}))
+	if err != nil {
+		return nil, fmt.Errorf("list rules: %w", err)
+	}
+	if len(rs) == 0 || len(rs[0].Expressions) == 0 {
+		return nil, fmt.Errorf("no rules found")
+	}
+	rules, ok := rs[0].Expressions[0].Value.(map[string]any)
+	if !ok || len(rules) == 0 {
+		return nil, fmt.Errorf("no rules found")
+	}
+
+	ids := make([]string, 0, len(rules))
+	for name, result := range rules {
+		id := "aws." + name
+		r, _ := result.(map[string]any)
+		meta, _ := r["metadata"].(map[string]any)
+		if got, _ := meta["id"].(string); got != id {
+			return nil, fmt.Errorf("rule %s: metadata id is %q", id, got)
+		}
+		for _, key := range []string{"title", "severity"} {
+			if s, _ := meta[key].(string); s == "" {
+				return nil, fmt.Errorf("rule %s: metadata %s is missing", id, key)
+			}
+		}
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	return ids, nil
+}
+
+// RuleIDs returns the sorted IDs of all compiled rules.
+func (e *Engine) RuleIDs() []string {
+	return e.ruleIDs
 }
 
 // Evaluate runs all policies against every resource in the plan.
@@ -107,22 +151,30 @@ func toFindings(ruleID, address string, result any) []finding.Finding {
 		return nil
 	}
 
+	meta, _ := r["metadata"].(map[string]any)
+	title, _ := meta["title"].(string)
+	severity, _ := meta["severity"].(string)
+
+	newFinding := func(status finding.Status, msg string) finding.Finding {
+		return finding.Finding{
+			RuleID: ruleID, Title: title, Severity: severity,
+			Address: address, Status: status, Message: msg,
+		}
+	}
+
 	var out []finding.Finding
 	for _, msg := range asStrings(r["deny"]) {
-		out = append(out, finding.Finding{
-			RuleID: ruleID, Address: address, Status: finding.StatusFail, Message: msg,
-		})
+		out = append(out, newFinding(finding.StatusFail, msg))
 	}
 	for _, msg := range asStrings(r["unknown"]) {
-		out = append(out, finding.Finding{
-			RuleID: ruleID, Address: address, Status: finding.StatusUnknown, Message: msg,
-		})
+		out = append(out, newFinding(finding.StatusUnknown, msg))
+	}
+	for _, msg := range asStrings(r["warn"]) {
+		out = append(out, newFinding(finding.StatusWarn, msg))
 	}
 
 	if len(out) == 0 {
-		out = append(out, finding.Finding{
-			RuleID: ruleID, Address: address, Status: finding.StatusPass, Message: "ok",
-		})
+		out = append(out, newFinding(finding.StatusPass, "ok"))
 	}
 	return out
 }
