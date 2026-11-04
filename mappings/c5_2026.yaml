@@ -46,3 +46,7 @@ aws.cloudfront_https:
   criterion: CRY-04
   title: Schutz von Daten bei der Übertragung
   basis: customer_criterion
+aws.cloudfront_tls_version:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: related_to
