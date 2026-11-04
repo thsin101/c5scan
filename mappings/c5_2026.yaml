@@ -34,3 +34,7 @@ aws.elasticache_transit_encryption:
   criterion: CRY-04
   title: Schutz von Daten bei der Übertragung
   basis: customer_criterion
+aws.lb_listener_https:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: customer_criterion
