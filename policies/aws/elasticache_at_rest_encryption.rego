@@ -8,8 +8,11 @@ metadata := {
 
 applies if input.type == "aws_elasticache_replication_group"
 
-# True only if explicitly enabled: false, null and missing all fail
+# True only if explicitly enabled: false, null and missing all fail.
+# The AWS provider (seen in 6.71.0) plans this attribute as the string "true".
 enabled if input.after.at_rest_encryption_enabled == true
+
+enabled if input.after.at_rest_encryption_enabled == "true"
 
 # The value is only known after apply
 undetermined if input.after_unknown.at_rest_encryption_enabled == true

@@ -81,3 +81,23 @@ test_other_type_is_ignored if {
 	}
 	count(r) == 0
 }
+
+test_string_true_passes if {
+	r := elasticache_at_rest_encryption.deny with input as {
+		"address": "aws_elasticache_replication_group.a",
+		"type": "aws_elasticache_replication_group",
+		"after": {"at_rest_encryption_enabled": "true"},
+		"after_unknown": {},
+	}
+	count(r) == 0
+}
+
+test_string_false_is_denied if {
+	r := elasticache_at_rest_encryption.deny with input as {
+		"address": "aws_elasticache_replication_group.a",
+		"type": "aws_elasticache_replication_group",
+		"after": {"at_rest_encryption_enabled": "false"},
+		"after_unknown": {},
+	}
+	count(r) == 1
+}
