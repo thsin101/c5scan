@@ -1,20 +1,10 @@
 # c5scan
 
-**Compliance checks for BSI C5, right in your CI pipeline.**
+**Compliance checks for BSI C5.**
 
-c5scan scans infrastructure-as-code (Terraform plans, Kubernetes manifests) and maps the findings to the criteria of **BSI C5**. Instead of a flat list of misconfigurations, you get a per-criterion report: which criteria are met, which are violated, and which still need manual evidence.
+c5scan scans Terraform plans and maps the findings to the criteria of **BSI C5**. Each finding shows the criterion it belongs to.
 
 > ⚠️ **Status: early development.** The CLI scans Terraform plans for the AWS provider against two criteria so far: CRY-04 and CRY-05.
-
-## Why
-
-Existing scanners such as Checkov or Trivy check technical best practices. Teams preparing for a C5 attestation still have to translate those results into the criteria their auditors actually ask about, and figure out which requirements can be checked automatically at all.
-
-c5scan closes that gap:
-
-- **Criterion-centric results:** findings are grouped by C5 criterion, not by resource.
-- **Honest coverage:** every criterion states whether it is fully, partially or not automatable, and lists the manual evidence still required.
-- **Built for pipelines:** SARIF output and a GitHub Action, so findings show up directly in pull requests.
 
 ## Usage
 
@@ -75,13 +65,6 @@ The TLS allowlists are in [policies/lib/tls_policies.rego](policies/lib/tls_poli
 - **EC2 block devices:** an instance that doesn't declare its block devices reports `UNKNOWN`, because the AMI decides them.
 - **Non-HTTP listeners:** `aws.lb_listener_https` only checks `HTTP` listeners, so plaintext `TCP` or `UDP` listeners aren't flagged.
 - **Wildcard certificates:** `aws.acm_wildcard` checks `domain_name` only, not `subject_alternative_names`.
-
-## TODO
-
-These checks need correlation across several resources, which the engine doesn't support yet:
-
-- [ ] S3 bucket policies that enforce `aws:SecureTransport` (CRY-04)
-- [ ] RDS `force_ssl` through parameter groups (CRY-04)
 
 ## Disclaimer
 
