@@ -30,3 +30,7 @@ aws.instance_block_device_encryption:
   criterion: CRY-05
   title: Verschlüsselung von sensiblen Daten bei der Speicherung
   basis: customer_criterion
+aws.elasticache_transit_encryption:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: customer_criterion
