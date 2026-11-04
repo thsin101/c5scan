@@ -1,0 +1,12 @@
+# Maps c5scan rules to BSI C5:2026 v1.1.0 criteria.
+#
+# basis:
+#   customer_criterion  The check follows from the criterion's
+#                       "Korrespondierende Kriterien für Kunden".
+#   related_to          The check is related to the criterion but does not
+#                       follow from its customer criterion, for example when
+#                       it is based on supplementary information.
+aws.rds_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
