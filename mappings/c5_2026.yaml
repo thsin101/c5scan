@@ -26,3 +26,7 @@ aws.elasticache_at_rest_encryption:
   criterion: CRY-05
   title: Verschlüsselung von sensiblen Daten bei der Speicherung
   basis: customer_criterion
+aws.instance_block_device_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
