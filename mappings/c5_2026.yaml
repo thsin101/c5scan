@@ -14,3 +14,7 @@ aws.rds_cluster_encryption:
   criterion: CRY-05
   title: Verschlüsselung von sensiblen Daten bei der Speicherung
   basis: customer_criterion
+aws.ebs_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
