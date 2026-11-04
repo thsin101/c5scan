@@ -54,3 +54,7 @@ aws.opensearch_https:
   criterion: CRY-04
   title: Schutz von Daten bei der Übertragung
   basis: customer_criterion
+aws.acm_wildcard:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: related_to
