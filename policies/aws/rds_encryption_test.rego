@@ -21,6 +21,7 @@ test_encrypted_passes if {
 	}
 	count(r) == 0
 }
+
 test_null_is_denied if {
 	r := rds_encryption.deny with input as {
 		"address": "aws_db_instance.a",
@@ -30,6 +31,7 @@ test_null_is_denied if {
 	}
 	count(r) == 1
 }
+
 test_missing_is_denied if {
 	r := rds_encryption.deny with input as {
 		"address": "aws_db_instance.a",
@@ -39,6 +41,7 @@ test_missing_is_denied if {
 	}
 	count(r) == 1
 }
+
 test_unknown_is_not_denied if {
 	r := rds_encryption.deny with input as {
 		"address": "aws_db_instance.a",
@@ -48,6 +51,17 @@ test_unknown_is_not_denied if {
 	}
 	count(r) == 0
 }
+
+test_unknown_is_reported if {
+	r := rds_encryption.unknown with input as {
+		"address": "aws_db_instance.a",
+		"type": "aws_db_instance",
+		"after": {},
+		"after_unknown": {"storage_encrypted": true},
+	}
+	count(r) == 1
+}
+
 test_other_type_is_ignored if {
 	r := rds_encryption.deny with input as {
 		"address": "aws_db_bucket.a",
