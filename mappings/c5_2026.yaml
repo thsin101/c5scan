@@ -38,3 +38,7 @@ aws.lb_listener_https:
   criterion: CRY-04
   title: Schutz von Daten bei der Übertragung
   basis: customer_criterion
+aws.lb_listener_tls_policy:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: related_to
