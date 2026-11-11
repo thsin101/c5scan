@@ -2,6 +2,8 @@ module github.com/thsin101/c5scan
 
 go 1.26.0
 
+toolchain go1.26.11
+
 require (
 	github.com/open-policy-agent/opa v1.21.3
 	go.yaml.in/yaml/v3 v3.0.5
