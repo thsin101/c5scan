@@ -1,5 +1,7 @@
 # c5scan
 
+[![ci](https://github.com/thsin101/c5scan/actions/workflows/ci.yml/badge.svg)](https://github.com/thsin101/c5scan/actions/workflows/ci.yml)
+
 **Compliance checks for BSI C5.**
 
 c5scan scans Terraform plans and maps the findings to the criteria of **BSI C5**. Each finding shows the criterion it belongs to.
@@ -15,10 +17,10 @@ go run ./cmd/c5scan plan.json
 ```
 
 ```text
-FAIL     CRY-05           aws.ebs_encryption                    aws_ebs_volume.data
-FAIL     CRY-04 (related) aws.lb_listener_tls_policy            aws_lb_listener.https_old_policy
-PASS     CRY-04           aws.lb_listener_https                 aws_lb_listener.https_old_policy
 WARN     CRY-04 (related) aws.acm_wildcard                      aws_acm_certificate.wildcard
+FAIL     CRY-05           aws.ebs_encryption                    aws_ebs_volume.data
+PASS     CRY-04           aws.lb_listener_https                 aws_lb_listener.https_old_policy
+FAIL     CRY-04 (related) aws.lb_listener_tls_policy            aws_lb_listener.https_old_policy
 ```
 
 | Status | Meaning | Fails the scan (exit 1) |
@@ -65,6 +67,23 @@ The TLS allowlists are in [policies/lib/tls_policies.rego](policies/lib/tls_poli
 - **EC2 block devices:** an instance that doesn't declare its block devices reports `UNKNOWN`, because the AMI decides them.
 - **Non-HTTP listeners:** `aws.lb_listener_https` only checks `HTTP` listeners, so plaintext `TCP` or `UDP` listeners aren't flagged.
 - **Wildcard certificates:** `aws.acm_wildcard` checks `domain_name` only, not `subject_alternative_names`.
+
+## Verify a release
+
+Every release includes `checksums.txt`, a Sigstore bundle that signs it (`checksums.txt.sigstore.json`), and an SPDX SBOM for each archive (`<archive>.sbom.json`). The signature is created keylessly by the release workflow, so you can check that a download was built by this repository's GitHub Actions.
+
+With [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) v3, download the files from the release and run:
+
+```sh
+cosign verify-blob \
+  --bundle checksums.txt.sigstore.json \
+  --certificate-identity-regexp '^https://github\.com/thsin101/c5scan/\.github/workflows/release\.yml@refs/tags/v.*$' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  checksums.txt
+sha256sum --check --ignore-missing checksums.txt
+```
+
+The first command checks the signature on `checksums.txt`, and the second checks your downloaded archives against it.
 
 ## Disclaimer
 
