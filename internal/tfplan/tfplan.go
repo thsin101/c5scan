@@ -42,11 +42,11 @@ func Parse(r io.Reader) (*Plan, error) {
 }
 
 func Load(path string) (*Plan, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // #nosec G304 -- the CLI reads the plan file the user names
 	if err != nil {
 		return nil, fmt.Errorf("open plan: %w", err)
 	}
-	defer f.Close() //file descriptor leak
+	defer func() { _ = f.Close() }() // read-only: a Close error cannot lose data
 	return Parse(f)
 }
 

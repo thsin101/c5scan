@@ -54,7 +54,7 @@ func Load(fsys fs.FS, name string) (Catalogue, error) {
 	if err != nil {
 		return nil, fmt.Errorf("open mapping: %w", err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }() // read-only: a Close error cannot lose data
 	return Parse(f)
 }
 
