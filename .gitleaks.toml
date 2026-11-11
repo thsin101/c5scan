@@ -1,0 +1,11 @@
+# Keep all default rules. Only allow the fake database password used in the
+# example Terraform files, which exist to generate test plans.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake credentials in example Terraform used to generate test plans"
+targetRules = ["hashicorp-tf-password"]
+condition = "AND"
+paths = ['''^examples/(in)?secure-infra/main\.tf$''']
+regexes = ['''change-me-123''']
