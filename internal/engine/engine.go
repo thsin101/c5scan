@@ -36,7 +36,7 @@ func New(ctx context.Context, policyFS fs.FS) (*Engine, error) {
 		}
 		opts = append(opts, rego.Module(path, string(src)))
 		return nil
-	}) 
+	})
 
 	if err != nil {
 		return nil, fmt.Errorf("load policies: %w", err)

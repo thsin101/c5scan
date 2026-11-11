@@ -9,19 +9,17 @@ import (
 )
 
 type Plan struct {
-	FormatVersion	string `json:"format_version"`
-	TerraformVersion string `json:"terraform_version"`
-	ResourceChanges	[]ResourceChange `json:"resource_changes"`
-
+	FormatVersion    string           `json:"format_version"`
+	TerraformVersion string           `json:"terraform_version"`
+	ResourceChanges  []ResourceChange `json:"resource_changes"`
 }
 
 type ResourceChange struct {
 	Address string `json:"address"`
-	Mode string `json:"mode"`
-	Type string `json:"type"`
-	Name string `json:"name"`
-	Change Change `json:"change"`
-
+	Mode    string `json:"mode"`
+	Type    string `json:"type"`
+	Name    string `json:"name"`
+	Change  Change `json:"change"`
 }
 
 type Change struct {
@@ -31,7 +29,6 @@ type Change struct {
 	AfterUnknown   map[string]any `json:"after_unknown"`
 	AfterSensitive any            `json:"after_sensitive"`
 }
-
 
 func Parse(r io.Reader) (*Plan, error) {
 	var p Plan
@@ -52,5 +49,5 @@ func Load(path string) (*Plan, error) {
 
 func (rc ResourceChange) IsDeletion() bool {
 	return slices.Contains(rc.Change.Actions, "delete") &&
-	!slices.Contains(rc.Change.Actions, "create")
+		!slices.Contains(rc.Change.Actions, "create")
 }

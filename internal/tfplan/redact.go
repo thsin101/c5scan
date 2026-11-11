@@ -42,7 +42,6 @@ func redact(v any, sensitive any) any {
 
 	default:
 
-
 		return v
 	}
 }
