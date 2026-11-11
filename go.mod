@@ -6,7 +6,7 @@ toolchain go1.26.11
 
 require (
 	github.com/open-policy-agent/opa v1.21.3
-	go.yaml.in/yaml/v3 v3.0.5
+	go.yaml.in/yaml/v3 v3.0.6
 )
 
 require (
