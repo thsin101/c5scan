@@ -6,7 +6,7 @@
 
 c5scan scans Terraform plans and maps the findings to the criteria of **BSI C5**. Each finding shows the criterion it belongs to.
 
-> ✅ **Status: v1.0, complete for its defined scope.** The CLI scans Terraform plans for the AWS provider against the C5:2026 criteria CRY-04 and CRY-05 with 27 rules.
+> ✅ **Status: v1.1, complete for its defined scope.** The CLI scans Terraform plans for the AWS provider against the C5:2026 criteria CRY-04 and CRY-05 with 27 rules.
 
 ## Usage
 
