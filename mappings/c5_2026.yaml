@@ -58,3 +58,59 @@ aws.acm_wildcard:
   criterion: CRY-04
   title: Schutz von Daten bei der Übertragung
   basis: related_to
+aws.docdb_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
+aws.neptune_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
+aws.redshift_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
+aws.kinesis_stream_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
+aws.sns_topic_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
+aws.ebs_encryption_by_default:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
+aws.opensearch_at_rest_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
+aws.launch_template_encryption:
+  criterion: CRY-05
+  title: Verschlüsselung von sensiblen Daten bei der Speicherung
+  basis: customer_criterion
+aws.msk_transit_encryption:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: customer_criterion
+aws.elb_classic_https:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: customer_criterion
+aws.cloudfront_origin_https:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: customer_criterion
+aws.opensearch_tls_policy:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: related_to
+aws.cloudfront_origin_tls_version:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: related_to
+aws.api_gateway_tls_policy:
+  criterion: CRY-04
+  title: Schutz von Daten bei der Übertragung
+  basis: related_to

@@ -6,7 +6,7 @@
 
 c5scan scans Terraform plans and maps the findings to the criteria of **BSI C5**. Each finding shows the criterion it belongs to.
 
-> ✅ **Status: v1.0, complete for its defined scope.** The CLI scans Terraform plans for the AWS provider against the C5:2026 criteria CRY-04 and CRY-05 with 13 rules.
+> ✅ **Status: v1.0, complete for its defined scope.** The CLI scans Terraform plans for the AWS provider against the C5:2026 criteria CRY-04 and CRY-05 with 27 rules.
 
 ## Usage
 
@@ -46,12 +46,26 @@ Mappings refer to BSI C5:2026 v1.1.0 and are kept in [mappings/c5_2026.yaml](map
 | `aws.instance_block_device_encryption` | `aws_instance` | `encrypted` on root and EBS block devices | CRY-05 | Customer criterion | High |
 | `aws.efs_encryption` | `aws_efs_file_system` | `encrypted` | CRY-05 | Customer criterion | High |
 | `aws.elasticache_at_rest_encryption` | `aws_elasticache_replication_group` | `at_rest_encryption_enabled` | CRY-05 | Customer criterion | High |
+| `aws.launch_template_encryption` | `aws_launch_template` | `encrypted` on EBS block device mappings | CRY-05 | Customer criterion | High |
+| `aws.ebs_encryption_by_default` | `aws_ebs_encryption_by_default` | `enabled` | CRY-05 | Customer criterion | Medium |
+| `aws.docdb_encryption` | `aws_docdb_cluster` | `storage_encrypted` | CRY-05 | Customer criterion | High |
+| `aws.neptune_encryption` | `aws_neptune_cluster` | `storage_encrypted` | CRY-05 | Customer criterion | High |
+| `aws.redshift_encryption` | `aws_redshift_cluster` | `encrypted` | CRY-05 | Customer criterion | High |
+| `aws.opensearch_at_rest_encryption` | `aws_opensearch_domain` | `encrypt_at_rest.enabled` | CRY-05 | Customer criterion | High |
+| `aws.kinesis_stream_encryption` | `aws_kinesis_stream` | `encryption_type` is `KMS` | CRY-05 | Customer criterion | High |
+| `aws.sns_topic_encryption` | `aws_sns_topic` | `kms_master_key_id` is set | CRY-05 | Customer criterion | Medium |
 | `aws.lb_listener_https` | `aws_lb_listener`, `aws_alb_listener` | HTTP listeners redirect to HTTPS | CRY-04 | Customer criterion | High |
 | `aws.cloudfront_https` | `aws_cloudfront_distribution` | `viewer_protocol_policy` is not `allow-all` | CRY-04 | Customer criterion | High |
 | `aws.elasticache_transit_encryption` | `aws_elasticache_replication_group` | `transit_encryption_enabled` | CRY-04 | Customer criterion | High |
 | `aws.opensearch_https` | `aws_opensearch_domain` | HTTPS and node-to-node encryption | CRY-04 | Customer criterion | High |
+| `aws.elb_classic_https` | `aws_elb` | No listener accepts plain HTTP | CRY-04 | Customer criterion | High |
+| `aws.cloudfront_origin_https` | `aws_cloudfront_distribution` | Custom origins use `https-only` or `match-viewer` | CRY-04 | Customer criterion | High |
+| `aws.msk_transit_encryption` | `aws_msk_cluster` | `client_broker` is `TLS` and `in_cluster` is not `false` | CRY-04 | Customer criterion | High |
 | `aws.lb_listener_tls_policy` | `aws_lb_listener`, `aws_alb_listener` | `ssl_policy` is on the allowlist | CRY-04 | Related to | Medium |
 | `aws.cloudfront_tls_version` | `aws_cloudfront_distribution` | Minimum TLS version is `TLSv1.2_2021` or newer | CRY-04 | Related to | Medium |
+| `aws.cloudfront_origin_tls_version` | `aws_cloudfront_distribution` | `origin_ssl_protocols` has nothing older than `TLSv1.2` | CRY-04 | Related to | Medium |
+| `aws.opensearch_tls_policy` | `aws_opensearch_domain` | `tls_security_policy` is on the allowlist | CRY-04 | Related to | Medium |
+| `aws.api_gateway_tls_policy` | `aws_api_gateway_domain_name` | `security_policy` is `TLS_1_2` or a `SecurityPolicy_TLS13_*` policy | CRY-04 | Related to | Medium |
 | `aws.acm_wildcard` | `aws_acm_certificate` | `domain_name` is not a wildcard (warning only) | CRY-04 | Related to | Low |
 
 "Customer criterion" means the check follows from the criterion's *Korrespondierende Kriterien für Kunden*. "Related to" means it comes from the criterion's supplementary information (TLS configuration, forward secrecy, wildcard certificates), which the catalogue attaches to the provider criteria. Those results appear as `CRY-04 (related)`.
