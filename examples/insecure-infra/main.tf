@@ -97,7 +97,7 @@ resource "aws_lb_listener" "https_old_policy" {
   }
 }
 
-# Fails both aws.cloudfront_https and aws.cloudfront_tls_version
+# Fails aws.cloudfront_https, aws.cloudfront_tls_version and both origin rules
 resource "aws_cloudfront_distribution" "site" {
   enabled = true
 
@@ -108,8 +108,8 @@ resource "aws_cloudfront_distribution" "site" {
     custom_origin_config {
       http_port              = 80
       https_port             = 443
-      origin_protocol_policy = "https-only"
-      origin_ssl_protocols   = ["TLSv1.2"]
+      origin_protocol_policy = "http-only"
+      origin_ssl_protocols   = ["TLSv1", "TLSv1.2"]
     }
   }
 
@@ -150,9 +150,114 @@ resource "aws_opensearch_domain" "search" {
   node_to_node_encryption {
     enabled = false
   }
+
+  encrypt_at_rest {
+    enabled = false
+  }
 }
 
 resource "aws_acm_certificate" "wildcard" {
   domain_name       = "*.example.com"
   validation_method = "DNS"
+}
+
+# --- Added with the CRY-04/CRY-05 rule extension ---
+
+resource "aws_docdb_cluster" "catalog" {
+  cluster_identifier          = "catalog"
+  master_username             = "admin"
+  manage_master_user_password = true
+  skip_final_snapshot         = true
+  storage_encrypted           = false
+}
+
+resource "aws_neptune_cluster" "graph" {
+  cluster_identifier  = "graph"
+  skip_final_snapshot = true
+  storage_encrypted   = false
+}
+
+resource "aws_redshift_cluster" "warehouse" {
+  cluster_identifier     = "warehouse"
+  node_type              = "ra3.large"
+  master_username        = "admin"
+  manage_master_password = true
+  skip_final_snapshot    = true
+  encrypted              = false
+}
+
+resource "aws_kinesis_stream" "events" {
+  name            = "events"
+  shard_count     = 1
+  encryption_type = "NONE"
+}
+
+resource "aws_sns_topic" "alerts" {
+  name = "alerts"
+}
+
+resource "aws_ebs_encryption_by_default" "account" {
+  enabled = false
+}
+
+resource "aws_launch_template" "workers" {
+  name          = "workers"
+  image_id      = "ami-0123456789abcdef0"
+  instance_type = "t3.micro"
+
+  block_device_mappings {
+    device_name = "/dev/xvda"
+
+    ebs {
+      volume_size = 10
+      encrypted   = "false"
+    }
+  }
+}
+
+resource "aws_elb" "legacy" {
+  name               = "legacy"
+  availability_zones = ["eu-central-1a"]
+
+  listener {
+    instance_port     = 8080
+    instance_protocol = "http"
+    lb_port           = 80
+    lb_protocol       = "http"
+  }
+}
+
+resource "aws_msk_cluster" "stream" {
+  cluster_name           = "stream"
+  kafka_version          = "3.6.0"
+  number_of_broker_nodes = 3
+
+  broker_node_group_info {
+    instance_type   = "kafka.t3.small"
+    client_subnets  = ["subnet-0a1b2c3d4e5f60001", "subnet-0a1b2c3d4e5f60002", "subnet-0a1b2c3d4e5f60003"]
+    security_groups = ["sg-0a1b2c3d4e5f60001"]
+
+    storage_info {
+      ebs_storage_info {
+        volume_size = 10
+      }
+    }
+  }
+
+  encryption_info {
+    encryption_in_transit {
+      client_broker = "PLAINTEXT"
+      in_cluster    = false
+    }
+  }
+}
+
+resource "aws_api_gateway_domain_name" "api" {
+  domain_name              = "api.example.com"
+  regional_certificate_arn = "arn:aws:acm:eu-central-1:123456789012:certificate/12345678-1234-1234-1234-123456789012"
+  security_policy          = "TLS_1_0"
+
+  endpoint_configuration {
+    types = ["REGIONAL"]
+  }
 }

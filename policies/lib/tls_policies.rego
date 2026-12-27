@@ -41,3 +41,17 @@ cloudfront_min_versions := {
 	"TLSv1.2_2025",
 	"TLSv1.3_2025",
 }
+
+# OpenSearch Developer Guide: "Domain endpoint options" (tls_security_policy).
+# Policy-Min-TLS-1-2-2019-07 is not listed: it still offers ciphers without forward secrecy.
+opensearch_policies := {"Policy-Min-TLS-1-2-PFS-2023-10"}
+
+# CloudFront to origin (origin_ssl_protocols): protocols older than TLS 1.2
+cloudfront_weak_origin_protocols := {"SSLv3", "TLSv1", "TLSv1.1"}
+
+# API Gateway custom domains (security_policy): TLS 1.2 or newer.
+# TLS_1_2 and every enhanced policy that starts with SecurityPolicy_TLS13_
+# (TLS 1.3, some also TLS 1.2). TLS_1_0 and other names fail.
+api_gateway_policy_allowed("TLS_1_2")
+
+api_gateway_policy_allowed(policy) if startswith(policy, "SecurityPolicy_TLS13_")
